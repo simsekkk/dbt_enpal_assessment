@@ -1,0 +1,102 @@
+version: 2
+
+models:
+
+  - name: stg_activity_types
+    description: "Staging table for activity types"
+    columns: 
+      - name: activity_type_id 
+        description: "Primary key for activity types"
+        tests:
+          - unique
+          - not_null
+      - name: activity_type_name
+        description: "Name of the activity type"
+        tests:
+          - not_null
+      - name: is_active
+        description: "Flag indicating if activity type is active (type: boolean)"
+      - name: activity_type
+        description: "Internal type code for activity"
+
+  - name: stg_activity
+    description: "Staging table for activities"
+    columns: 
+      - name: activity_id
+        description: "Primary key for activity"
+        tests:
+          - unique
+          - not_null
+      - name: assigned_user
+        description: "User assigned to activity"
+      - name: deal_id
+        description: "Deal related to the activity"
+      - name: is_done
+        description: "Flag if activity is completed (type: boolean)"
+      - name: due_timestamp
+        description: "Timestamp when activity is due"
+
+  - name: stg_deal_changes
+    description: "Staging table for deal changes"
+    columns:
+      - name: deal_id
+        description: "Primary key for deal changes"
+        tests: 
+          - unique
+          - not_null
+      - name: change_timestamp
+        description: "Timestamp of the change"
+      - name: changed_field_key
+        description: "Indicates which field was changed (e.g., stage_id, lost_reason, user_id, add_time)"
+        tests:
+          - not_null
+      - name: add_timestamp
+        description: "Timestamp when deal was added"
+      - name: user_id
+        description: "User responsible for change"
+      - name: stage_id
+        description: "ID of the stage after change"
+      - name: lost_reason_id
+        description: "ID of the lost reason if deal lost"
+
+  - name: stg_fields
+    description: "Staging table for deal fields"
+    columns:
+      - name: field_id
+        description: "Primary key for field"
+        tests:
+          - not_null
+      - name: field_key
+        description: "Field key used internally"
+      - name: field_name
+        description: "Field display name"
+      - name: option_id
+        description: "Option ID for enumerated fields"
+      - name: option_label
+        description: "Label for the field option"
+
+  - name: stg_stages
+    description: "Staging table for deal stages"
+    columns:
+      - name: stage_id
+        description: "Primary key for stage"
+        tests:
+          - unique
+          - not_null
+      - name: stage_name
+        description: "Name of the stage"
+
+  - name: stg_users
+    description: "Staging table for users"
+    columns:
+      - name: user_id
+        description: "Primary key for user"
+        tests:
+          - unique
+          - not_null
+      - name: user_name
+        description: "User full name"
+      - name: email
+        description: "User email"
+      - name: modified_timestamp
+        description: "Last modification timestamp for user"
