@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: rep_sales_funnel_monthly
+    description: "Monthly sales funnel report with deals counted per funnel step and KPI"
+    columns:
+      - name: month
+        description: "Month of the deal"
+        tests:
+          - not_null
+      - name: kpi_name
+        description: "Name of the KPI"
+        tests:
+          - not_null
+      - name: funnel_step
+        tests:
+          - not_null
+      - name: deals_count
+        description: "Number of distinct deals in this funnel step and KPI"

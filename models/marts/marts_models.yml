@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: dim_activity_types
+    description: "Dimension table for activity types"
+    columns:
+      - name: activity_type_id
+        description: "Primary key for activity types"
+        tests:
+          - unique
+          - not_null
+      - name: activity_type_name
+        description: "Name of the activity type"
+      - name: is_active
+        description: "Whether this activity type is active"
+      - name: activity_type
+
+  - name: dim_fields
+    description: "Dimension table for fields and their options"
+    columns:
+      - name: field_id
+        description: "Primary key of the field"
+        tests:
+          - unique
+          - not_null
+      - name: field_key
+      - name: field_name
+      - name: option_id
+      - name: option_label
+
+  - name: dim_stages
+    description: "Dimension table for deal stages"
+    columns:
+      - name: stage_id
+        description: "Primary key for stage"
+        tests:
+          - unique
+          - not_null
+      - name: stage_name
+        description: "Name of the stage"
+
+  - name: dim_users
+    description: "Dimension table for users"
+    columns:
+      - name: user_id
+        description: "Primary key for user"
+        tests:
+          - unique
+          - not_null
+      - name: user_name
+      - name: email
+      - name: modified_timestamp
+
+  - name: fact_activity
+    description: "Fact table for activities"
+    columns:
+      - name: activity_id
+        description: "Primary key for activity"
+        tests:
+          - unique
+          - not_null
+      - name: activity_type
+      - name: assigned_user
+      - name: deal_id
+      - name: is_done
+      - name: due_timestamp
+      - name: synced_at
+
+  - name: fact_deal_changes
+    description: "Fact table for deal changes"
+    columns:
+      - name: deal_id
+        tests:
+          - not_null
+      - name: change_timestamp
+      - name: stage_id
+      - name: user_id
+      - name: lost_reason_id
+      - name: add_timestamp
